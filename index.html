@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<style>
+    header h1 {
+        transition: 0.4s ease;
+    }
+    header h1:hover {
+        transform: scale(1.3);
+        background-color: rgb(27, 61, 90);
+        box-shadow: 0 0 21px rgb(255, 255, 255);
+    }
+   
+    
+@media (max-width: 640px) {
+    form {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    input {
+        width: 90% !important;
+        height: 7vh;
+    }
+
+    button {
+        width: 90%;
+    }
+
+    header h1 {
+        font-size: 2rem;
+        padding: 15px;
+    }
+}
+</style>
+
+</head>
+
+<body class="bg-slate-500 bg-cover" style="background-image: url(./bg.png);">
+    <header class="  flex justify-center items-center bg-black h-[30vh]">
+        <h1 class=" hover:text-emerald-600  text-5xl text-black bg-gradient-to-r   from-slate-400 to-white rounded-3xl border-[0.7px] border-gray-300 p-7"> Weather App</h1>
+    </header>
+<hr class="border-0 h-1 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-500 shadow-[0_0_15px_rgba(6,182,212,0.8)]">
+<div class="flex justify-center items-center">
+    <form onsubmit="Findweather(event)" class="flex items-center gap-4 mt-16">
+        
+<input 
+    class="rounded-3xl border-[4px]  border-slate-950 w-[50vh] h-[8vh] px-6 text-lg font-semibold font-sans outline-none focus:ring-2 focus:ring-cyan-400"
+    type="text"
+    placeholder="Enter city..."
+    required
+>
+
+
+        <button class=" hover:text-zinc-950 px-6 py-3 rounded-3xl bg-gradient-to-r from-cyan-400 to-indigo-600 text-white font-bold text-lg shadow-lg hover:scale-105 transition-transform duration-200"type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+<div class="flex justify-center mt-4">
+   <h2 id="loading" class="text-center text-slate-900 font-bold mt-4"></h2>
+</div>
+
+<h2 id="errorMsg" class="text-center text-emerald-700 font-bold mt-4"></h2>
+
+<div class="flex justify-center mt-10">
+
+    <div class="w-[90%] max-w-md p-5 rounded-2xl bg-white shadow-md text-center">
+
+        <img src="" width="120" id="imgtag" class="mx-auto mb-3">
+
+        <h2 id="Temp-result" class="text-2xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 text-white rounded-lg py-1"></h2>
+
+        <h2 id="Fahrenheit-result" class="text-base text-white bg-gradient-to-r from-blue-400 to-indigo-500 rounded-lg py-1 mb-3"></h2>
+
+        <div class="space-y-2 text-sm">
+
+            <h2 id="Humidity-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+            <h2 id="Feels-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+            <h2 id="Lat-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+            <h2 id="Long-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+            <h2 id="Region-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+            <h2 id="Time-result" class="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg py-1"></h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="./script.js"></script>
+</body>
+</html>
